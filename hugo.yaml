@@ -1,0 +1,27 @@
+baseURL: https://petermarangoni.github.io/
+locale: en-us
+title: Marangoni
+theme: PaperMod
+
+params:
+  defaultTheme: auto
+  ShowReadingTime: true
+  ShowCodeCopyButtons: true
+  ShowToc: true
+  homeInfoParams:
+    Title: "Hi, I'm Peter Marangoni"
+    Content: Ethical hacking student at Abertay. Write-ups of what I build outside class + any toughts and reflections.
+  socialIcons:
+    - name: github
+      url: https://github.com/petermarangoni
+
+menus:
+  main:
+    - name: Posts
+      pageRef: /posts
+    - name: Tags
+      pageRef: /tags
+
+caches:
+  images:
+    dir: :cacheDir/images
