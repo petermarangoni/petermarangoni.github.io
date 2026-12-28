@@ -1,0 +1,8 @@
+{{- /* The "filesystem" the in-browser shell knows about. */ -}}
+{{- $posts := slice -}}
+{{- range where site.RegularPages "Section" "posts" -}}
+  {{- $posts = $posts | append (dict "name" (partial "name.html" .) "url" .RelPermalink "title" .Title "date" (.Date.Format "2 Jan 2006") "rt" .ReadingTime) -}}
+{{- end -}}
+{{- $gh := "" }}{{ range site.Params.socialIcons }}{{ if eq .name "github" }}{{ $gh = .url }}{{ end }}{{ end -}}
+{{- $me := dict "name" (site.Params.homeInfoParams.Title | default site.Title) "bio" site.Params.homeInfoParams.Content "github" $gh -}}
+<script type="application/json" id="fs">{{ dict "home" ("/" | relURL) "posts" $posts "me" $me | jsonify | safeJS }}</script>

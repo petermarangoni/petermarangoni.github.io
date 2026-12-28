@@ -1,0 +1,6 @@
+{{ define "main" }}
+<section class="block">
+  {{ partial "prompt.html" (dict "cmd" (printf "ls %s/" (.Title | urlize))) }}
+  <nav class="out" aria-label="{{ .Title }}">{{ partial "ls.html" (dict "pages" .Pages "dirs" true) }}</nav>
+</section>
+{{ end }}

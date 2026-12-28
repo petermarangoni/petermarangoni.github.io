@@ -1,0 +1,7 @@
+{{ define "main" }}
+{{ $cmd := "ls" }}{{ if eq .Kind "term" }}{{ $cmd = printf "ls tags/%s" (.Title | urlize) }}{{ end }}
+<section class="block">
+  {{ partial "prompt.html" (dict "cmd" $cmd) }}
+  <nav class="out" aria-label="{{ .Title }}">{{ partial "ls.html" (dict "pages" .Pages) }}</nav>
+</section>
+{{ end }}

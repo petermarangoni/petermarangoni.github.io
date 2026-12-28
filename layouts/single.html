@@ -1,0 +1,12 @@
+{{ define "main" }}
+<main>
+  <article class="post">
+    <h1>{{ .Title }}</h1>
+    <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>{{ if gt .ReadingTime 0 }}, {{ .ReadingTime }} min read{{ end }}</p>
+    {{ .Content }}
+  </article>
+</main>
+<nav class="keys" aria-label="Navigation">
+  <a class="key" href="{{ "/" | relURL }}"><kbd>cd ~</kbd>Home</a>
+</nav>
+{{ end }}

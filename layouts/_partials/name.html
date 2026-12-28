@@ -1,0 +1,4 @@
+{{- /* A post's short name, used by cat and Tab completion. */ -}}
+{{- $n := path.Base (strings.TrimSuffix "/" .RelPermalink) -}}
+{{- with .File }}{{ $n = .ContentBaseName }}{{ end -}}
+{{- return $n -}}

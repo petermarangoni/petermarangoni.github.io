@@ -1,0 +1,12 @@
+{{ define "main" }}
+{{- /* First visit only: the name resolves out of random letters, then fades away. See terminal.js. */}}
+<div class="splash" aria-hidden="true"><p class="splash-name">{{ site.Params.author | default "Peter Marangoni" | upper }}</p></div>
+<section class="block" data-intro>
+  {{ partial "prompt.html" (dict "cmd" "whoami") }}
+  <div class="out whoami">{{ partial "whoami.html" . }}</div>
+</section>
+<section class="block" data-intro>
+  {{ partial "prompt.html" (dict "cmd" "ls posts/") }}
+  <nav class="out" aria-label="Posts">{{ partial "ls.html" (dict "pages" (where site.RegularPages "Section" "posts")) }}</nav>
+</section>
+{{ end }}

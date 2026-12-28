@@ -1,0 +1,6 @@
+{{- /* The post list: one clickable row per post. */ -}}
+<ul class="ls">
+  {{- range .pages }}
+  <li><a href="{{ .RelPermalink }}"><span class="t">{{ .Title }}</span></a></li>
+  {{- end }}
+</ul>

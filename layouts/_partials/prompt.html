@@ -1,0 +1,11 @@
+{{- /* One line: ~ ❯ command */ -}}
+<div class="prompt{{ if .live }} live{{ end }}">
+  <span class="cwd" aria-hidden="true">~</span>
+  <span class="chev" aria-hidden="true">❯</span>
+  {{- if .live }}
+  <label for="cmd" class="sr">Type a command, for example help</label>
+  <input id="cmd" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+  {{- else }}
+  <span class="typed">{{ .cmd }}</span>
+  {{- end }}
+</div>

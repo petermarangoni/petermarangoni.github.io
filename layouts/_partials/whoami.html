@@ -1,0 +1,17 @@
+{{- with site.Params.homeInfoParams }}
+<p class="name">{{ .Title }}</p>
+<p>{{ .Content }}</p>
+{{- end }}
+{{- /* Contact lines, laid out like fastfetch output: a key, then the value. */}}
+<dl class="links">
+  {{- range site.Params.socialIcons }}{{ if eq .name "github" }}
+  <dt>github:</dt>
+  <dd><a class="lnk" href="{{ .url }}" target="_blank" rel="me noopener">{{ strings.TrimPrefix "https://" .url }}</a></dd>
+  {{- end }}{{ end }}
+  {{- with site.Params.email }}{{ $parts := split . "@" }}
+  <dt>email:</dt>
+  {{- /* The "@" is drawn by CSS, so the address never appears whole in the HTML for spam bots.
+         terminal.js joins the halves when copying. */}}
+  <dd><button type="button" class="lnk email" data-u="{{ index $parts 0 }}" data-d="{{ index $parts 1 }}"><span>{{ index $parts 0 }}</span><span class="at"></span><span>{{ index $parts 1 }}</span></button><span class="hint" aria-live="polite"></span></dd>
+  {{- end }}
+</dl>

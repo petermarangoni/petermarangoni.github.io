@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default "en" }}"{{ if ne .Kind "page" }} class="term"{{ end }}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.homeInfoParams.Content }}{{ end }}">
+<meta name="theme-color" content="#ffffff">
+{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">{{ end }}
+<link rel="preload" href="{{ "fonts/JetBrainsMono.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{ $css := resources.Get "css/terminal.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- if .IsHome }}
+<script>
+  /* Hide the intro before first paint so it can be typed out (first visit per session only). */
+  try {
+    if (!sessionStorage.getItem("seen") && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+      document.documentElement.classList.add("intro");
+  } catch (e) {}
+</script>
+{{- end }}
+</head>
+{{- if eq .Kind "page" }}
+<body class="reading">
+  {{ template "main" . }}
+</body>
+{{- else }}
+<body>
+<main class="win">
+  <div class="screen" id="screen">
+    {{ template "main" . }}
+    {{ partial "prompt.html" (dict "live" true) }}
+  </div>
+  {{- /* nano-style shortcut bar: the command, then what it does in plain words. */}}
+  <nav class="keys" aria-label="Commands">
+    <button type="button" class="key" data-run="ls posts/"><kbd>ls</kbd>Posts</button>
+    <button type="button" class="key" data-run="whoami"><kbd>whoami</kbd>About me</button>
+    <button type="button" class="key" data-run="help"><kbd>help</kbd>All commands</button>
+  </nav>
+</main>
+{{ partial "fs.html" . }}
+<template id="tpl-whoami">{{ partial "whoami.html" . }}</template>
+{{ $js := resources.Get "js/terminal.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+</body>
+{{- end }}
+</html>

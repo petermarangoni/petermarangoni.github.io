@@ -1,0 +1,353 @@
+/* A plain white terminal. One typeface, black ink, grey for anything secondary. */
+
+/* JetBrains Mono, served from this site (no request to Google). Variable fonts: one file holds
+   every weight. Licence: /fonts/OFL.txt */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/JetBrainsMono-Italic.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+}
+:root {
+  --paper: #fff;
+  --ink: #000;
+  --muted: #6e6e6e;   /* 5.1:1 on white */
+  --faint: #e4e4e4;   /* rules, borders */
+  --wash: #f4f4f4;    /* code background */
+  --err: #c4231c;
+  --lh: 1.5;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; min-height: 100%; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/var(--lh) "JetBrains Mono", ui-monospace, "DejaVu Sans Mono", monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--ink); color: var(--paper); }
+
+/* Terminal pages: no visible scrollbar, like a real terminal. Wheel, touch and keys still scroll. */
+html.term { scrollbar-width: none; }
+html.term::-webkit-scrollbar { display: none; }
+
+a { color: inherit; }
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ---- Terminal (home, lists, 404) ------------------------------------- */
+
+.win { min-height: 100vh; }
+
+.screen {
+  max-width: 88ch;
+  /* Room for the bottom bar: its measured height (set by terminal.js, since it wraps on narrow
+     screens) plus a line of breathing space. */
+  padding: 28px 24px calc(var(--bar, 3em) + 1.5em);
+  cursor: text;
+}
+
+.block + .block,
+.block + .prompt { margin-top: 1.6em; }
+
+.prompt {
+  display: flex;
+  align-items: baseline;
+  gap: 1ch;
+}
+.cwd { color: var(--muted); }
+.chev { color: var(--ink); flex: none; }
+/* A command that has run sits in a black chip, the same as the buttons in the bottom bar. */
+.typed {
+  padding: 0 0.6ch;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 2px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.typed:empty { display: none; }
+
+.prompt input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  caret-color: var(--ink);
+  font: inherit;
+}
+
+.out { margin-top: 0.4em; }
+.out p { margin: 0; }
+.out.text { white-space: pre-wrap; }
+.whoami .name { font-weight: 700; }
+
+/* Contact lines, like fastfetch: key, then value. Values use the same clickable style as the post list. */
+.links {
+  display: grid;
+  grid-template-columns: max-content auto;
+  gap: 0.1em 3ch;
+  margin: 0.9em 0 0;
+}
+.links dt { color: var(--muted); }
+.links dd { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 2ch; }
+.lnk {
+  font: inherit;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 0 0.4ch;
+  margin: 0 -0.4ch;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+.lnk:hover,
+.lnk:focus-visible { background: var(--ink); color: var(--paper); text-decoration: none; outline: none; }
+.hint { color: var(--muted); }
+/* Links that open a new tab: an arrow inside the hover highlight, same size as the text.
+   Its space is always kept (invisible at rest), so nothing moves on hover. */
+.lnk[target="_blank"]::after {
+  content: "↗";
+  display: inline-block; /* keeps the underline off the arrow */
+  margin-left: 0.6ch;
+  visibility: hidden;
+}
+.lnk[target="_blank"]:hover::after,
+.lnk[target="_blank"]:focus-visible::after { visibility: visible; }
+.at::before { content: "@"; }
+.dim { color: var(--muted); }
+.err { color: var(--err); }
+
+/* The post list. Every row is a link: underlined at rest, inverted on hover,
+   like a highlighted line in a terminal menu. */
+.ls {
+  list-style: none;
+  margin: 0.4em 0 0;
+  padding: 0;
+  max-width: 48ch;
+}
+.ls a {
+  display: block;
+  padding: 0.35em 1ch;
+  margin: 0 -1ch;
+  text-decoration: none;
+  cursor: pointer;
+}
+.ls .t {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+.ls a:hover,
+.ls a:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+  outline: none;
+}
+
+/* Bottom bar of clickable commands, like the shortcut bar at the foot of nano. */
+.keys {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 3ch;
+  padding: 0.7em 24px calc(0.7em + env(safe-area-inset-bottom));
+  background: var(--paper);
+  border-top: 1px solid var(--faint);
+  font-size: 15px;
+}
+/* Key buttons: the command in a black chip, then what it does.
+   Used in the bottom bar and for Home on post pages. */
+.key {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1ch;
+  padding: 0;
+  font: inherit;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  text-decoration: none;
+  cursor: pointer;
+}
+.key kbd {
+  font: inherit;
+  padding: 0 0.6ch;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 2px;
+}
+.key:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+
+/* Splash: the name on a blank page, first visit only. */
+.splash { display: none; }
+.intro .splash {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: block;
+  background: var(--paper);
+  transition: opacity 0.45s ease;
+  /* If the script never runs, don't leave the page covered. */
+  animation: splash-giveup 0s 6s forwards;
+}
+.intro .splash.on { animation: none; }
+.splash.fading { opacity: 0; }
+@keyframes splash-giveup { to { visibility: hidden; } }
+/* Pinned to the middle of the screen and shifted left by half the finished name's width,
+   so every letter appears exactly where it will end up. */
+.splash-name {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: 0;
+  font-size: 22px;
+  line-height: 1;
+  white-space: pre;
+  transform: translate(calc(var(--w, 2) * -0.5ch), -50%);
+}
+/* One fixed-width slot per letter. A symbol fills its slot exactly like a capital letter would:
+   1ch wide, cap-height tall, sitting on the baseline, with the font's stroke weight. */
+.splash .cell { display: inline-block; width: 1ch; text-align: center; }
+.splash .glyph {
+  width: 1ch;
+  height: 0.73em;
+  vertical-align: baseline;
+  overflow: visible;
+}
+.splash .glyph * {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.07em;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Intro typing: hidden before first paint, revealed by terminal.js. */
+.intro .block[data-intro],
+.intro .prompt.live,
+.intro .keys { visibility: hidden; }
+
+/* ---- A post, on its own page ----------------------------------------- */
+
+/* Post pages are dark. Flipping the colour variables here flips everything that uses them:
+   text, code, rules, the Home chip and the bottom bar. */
+.reading {
+  --paper: #161616;
+  --ink: #e8e8e8;
+  --muted: #8f8f8f;
+  --faint: #2c2c2c;
+  --wash: #202020;
+  background: var(--paper);
+  color: var(--ink);
+  max-width: calc(68ch + 2 * 28px);
+  margin: 0 auto;
+  padding: 72px 28px 7em; /* room for the bottom bar */
+  font-size: 16px;
+}
+
+.post { line-height: 1.75; }
+
+.post h1 {
+  font-size: 1.65em;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.post .meta {
+  color: var(--muted);
+  margin: 0.6em 0 2.6em;
+}
+
+.post h2, .post h3, .post h4 {
+  font-size: 1.05em;
+  line-height: 1.4;
+  margin: 2.2em 0 0.6em;
+}
+.post h2::before, .post h3::before, .post h4::before { color: var(--muted); font-weight: 400; }
+.post h2::before { content: "## "; }
+.post h3::before { content: "### "; }
+.post h4::before { content: "#### "; }
+
+.post p { margin: 0 0 1.2em; }
+.post a { text-underline-offset: 0.2em; }
+.post a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+
+.post ul, .post ol { padding-left: 3ch; margin: 0 0 1.2em; }
+.post ul li::marker { content: "- "; color: var(--muted); }
+.post ol li::marker { color: var(--muted); }
+
+.post code {
+  font-family: inherit;
+  background: var(--wash);
+  padding: 0.1em 0.4ch;
+  border-radius: 3px;
+}
+.post pre {
+  margin: 0 0 1.4em;
+  padding: 1em 2ch;
+  overflow-x: auto;
+  line-height: var(--lh);
+  background: var(--wash) !important; /* beats chroma's inline style */
+  border: 1px solid var(--faint);
+  border-radius: 6px;
+}
+.post pre code { background: none; padding: 0; }
+
+.post blockquote {
+  margin: 0 0 1.2em;
+  padding-left: 2ch;
+  border-left: 2px solid var(--ink);
+  color: var(--muted);
+}
+
+.post img { max-width: 100%; height: auto; border-radius: 6px; }
+.post hr { border: 0; border-top: 1px solid var(--faint); margin: 2.4em 0; }
+.post table { border-collapse: collapse; margin: 0 0 1.2em; }
+.post th, .post td { border: 1px solid var(--faint); padding: 0.3em 1ch; text-align: left; }
+
+/* ---- Utilities -------------------------------------------------------- */
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  body { font-size: 14px; }
+  .screen { padding: 18px 16px calc(var(--bar, 5em) + 1.5em); }
+  .reading { font-size: 15px; padding: 40px 18px 7em; }
+  .keys { font-size: 14px; }
+  .keys { padding-left: 16px; padding-right: 16px; gap: 0.4em 2ch; }
+}

@@ -1,6 +1,6 @@
 baseURL: https://petermarangoni.github.io/
 locale: en-us
-title: Marangoni
+title: pm
 theme: PaperMod
 
 params:
@@ -10,7 +10,8 @@ params:
   ShowToc: true
   homeInfoParams:
     Title: "Hi, I'm Peter Marangoni"
-    Content: Ethical hacking student at Abertay. Write-ups of what I build outside class + any toughts and reflections.
+    Content: Ethical hacking student. This is a place for write-ups of projects I work on, plus any reflections I have.
+  email: petermarangoni@tuta.io
   socialIcons:
     - name: github
       url: https://github.com/petermarangoni
@@ -25,3 +26,7 @@ menus:
 caches:
   images:
     dir: :cacheDir/images
+
+markup:
+  highlight:
+    style: github-dark

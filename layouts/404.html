@@ -1,0 +1,10 @@
+{{ define "main" }}
+<section class="block">
+  {{ partial "prompt.html" (dict "cmd" "cd this-page") }}
+  <div class="out text">cd: no such file or directory: <span id="nf-path">this-page</span></div>
+</section>
+<section class="block">
+  {{ partial "prompt.html" (dict "cmd" "ls") }}
+  <nav class="out" aria-label="Posts">{{ partial "ls.html" (dict "pages" (where site.RegularPages "Section" "posts")) }}</nav>
+</section>
+{{ end }}
