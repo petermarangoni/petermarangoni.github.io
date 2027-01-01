@@ -1,0 +1,78 @@
+<svg class="net" viewBox="0 0 460 724" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="net-title net-desc">
+  <title id="net-title">Home server and Tailscale network</title>
+  <desc id="net-desc">My laptop, phone and friends' PCs connect to the Tailscale private network, which reaches the Proxmox server at home through an encrypted tunnel. The server runs Vaultwarden, Nextcloud, Jellyfin, the media library tools, Minecraft and Claude Code, with a 4 TB disk shared between the containers. The home router has no open ports to the internet.</desc>
+  <defs>
+    <marker id="net-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9" class="d-head"/>
+    </marker>
+  </defs>
+
+  <!-- My devices -->
+  <text x="14" y="14" class="d-label">My devices</text>
+  <rect x="10" y="22" width="440" height="88" rx="8" class="d-group"/>
+  <rect x="22" y="34" width="128" height="64" rx="6" class="d-box"/>
+  <text x="86" y="71" class="d-name">Laptop</text>
+  <rect x="166" y="34" width="128" height="64" rx="6" class="d-box"/>
+  <text x="230" y="62" class="d-name">Phone</text>
+  <text x="230" y="81" class="d-sub">other devices</text>
+  <rect x="310" y="34" width="128" height="64" rx="6" class="d-box"/>
+  <text x="374" y="62" class="d-name">Friends' PCs</text>
+  <text x="374" y="81" class="d-sub">for Minecraft</text>
+
+  <!-- into Tailscale: the laptop always, the rest when they join -->
+  <line x1="86" y1="98" x2="86" y2="150" class="d-line" marker-end="url(#net-arrow)"/>
+  <line x1="230" y1="98" x2="230" y2="150" class="d-line d-dash" marker-end="url(#net-arrow)"/>
+  <line x1="374" y1="98" x2="374" y2="150" class="d-line d-dash" marker-end="url(#net-arrow)"/>
+
+  <!-- Tailscale -->
+  <rect x="22" y="152" width="416" height="56" rx="6" class="d-key"/>
+  <text x="230" y="176" class="d-name d-on-key">Tailscale</text>
+  <text x="230" y="196" class="d-sub d-on-key">private network</text>
+
+  <!-- tunnel -->
+  <line x1="230" y1="208" x2="230" y2="290" class="d-line" marker-end="url(#net-arrow)"/>
+  <text x="242" y="246" class="d-label d-left">encrypted tunnel</text>
+
+  <!-- Home network -->
+  <text x="14" y="252" class="d-label">Home network</text>
+  <rect x="10" y="260" width="440" height="372" rx="8" class="d-group"/>
+
+  <!-- the server -->
+  <rect x="22" y="292" width="416" height="236" rx="8" class="d-group"/>
+  <text x="34" y="314" class="d-label">marangoni-server (Proxmox)</text>
+
+  <rect x="34" y="326" width="124" height="54" rx="6" class="d-box"/>
+  <text x="96" y="349" class="d-name">Vaultwarden</text>
+  <text x="96" y="368" class="d-sub">passwords</text>
+  <rect x="168" y="326" width="124" height="54" rx="6" class="d-box"/>
+  <text x="230" y="349" class="d-name">Nextcloud</text>
+  <text x="230" y="368" class="d-sub">files</text>
+  <rect x="302" y="326" width="124" height="54" rx="6" class="d-box"/>
+  <text x="364" y="349" class="d-name">Jellyfin</text>
+  <text x="364" y="368" class="d-sub">streaming</text>
+
+  <rect x="34" y="390" width="124" height="54" rx="6" class="d-box"/>
+  <text x="96" y="413" class="d-name">Media</text>
+  <text x="96" y="432" class="d-sub">library tools</text>
+  <rect x="168" y="390" width="124" height="54" rx="6" class="d-box"/>
+  <text x="230" y="413" class="d-name">Minecraft</text>
+  <text x="230" y="432" class="d-sub">game server</text>
+  <rect x="302" y="390" width="124" height="54" rx="6" class="d-box"/>
+  <text x="364" y="413" class="d-name">Claude Code</text>
+  <text x="364" y="432" class="d-sub">server admin</text>
+
+  <rect x="34" y="454" width="392" height="54" rx="6" class="d-box"/>
+  <text x="230" y="477" class="d-name">4 TB disk</text>
+  <text x="230" y="496" class="d-sub">media shared with the containers</text>
+
+  <!-- server to router -->
+  <line x1="230" y1="530" x2="230" y2="572" class="d-line" marker-start="url(#net-arrow)" marker-end="url(#net-arrow)"/>
+  <rect x="150" y="574" width="160" height="44" rx="6" class="d-box"/>
+  <text x="230" y="601" class="d-name">Home router</text>
+
+  <!-- router to the internet: nothing opened -->
+  <line x1="230" y1="618" x2="230" y2="676" class="d-line d-dash"/>
+  <text x="242" y="652" class="d-label d-left">no open ports</text>
+  <rect x="150" y="676" width="160" height="44" rx="22" class="d-group"/>
+  <text x="230" y="703" class="d-name">Internet</text>
+</svg>

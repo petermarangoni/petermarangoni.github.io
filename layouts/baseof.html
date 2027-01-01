@@ -2,7 +2,14 @@
 <html lang="{{ site.Language.Locale | default "en" }}"{{ if ne .Kind "page" }} class="term"{{ end }}>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- resizes-content: on Android the on-screen keyboard shrinks the page instead of covering it. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<script>
+  // iPhones zoom in when you tap a text box with text under 16px, which throws the terminal around.
+  // maximum-scale stops that automatic zoom; iOS still lets people pinch-zoom.
+  if (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1))
+    document.querySelector('meta[name="viewport"]').content += ", maximum-scale=1";
+</script>
 <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.homeInfoParams.Content }}{{ end }}">
 <meta name="theme-color" content="#ffffff">

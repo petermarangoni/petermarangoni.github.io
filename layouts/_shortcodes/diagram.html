@@ -1,0 +1,14 @@
+{{- /*
+  A diagram drawn as an SVG file in the post's folder, put straight into the page so it uses the
+  site's font and colours (an <img> can't). Usage: {{< diagram "network.svg" "Caption" >}}
+*/ -}}
+{{- with .Page.Resources.Get (.Get 0) -}}
+<figure class="diagram">
+  {{ .Content | safeHTML }}
+  {{- with $.Get 1 }}
+  <figcaption>{{ . | markdownify }}</figcaption>
+  {{- end }}
+</figure>
+{{- else -}}
+{{- errorf "diagram: %q not found next to %s" (.Get 0) .Page.File.Path -}}
+{{- end -}}

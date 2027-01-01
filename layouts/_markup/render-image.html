@@ -1,0 +1,27 @@
+{{- /*
+  Images in posts. ![What it shows](file.png "Caption")
+
+  Screenshots taken on a high-resolution screen are twice the size they're meant to be seen at, so
+  images stored in the post's folder are shown at half their pixel width (never wider than the
+  column). That keeps the text inside every screenshot the same size. The optional "Caption" is
+  printed in grey underneath.
+*/ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $img := "" -}}
+{{- if not $u.IsAbs -}}{{- $img = .Page.Resources.Get $u.Path -}}{{- end -}}
+{{- $tag := "" -}}
+{{- if and $img (ne $img.MediaType.SubType "svg") -}}
+  {{- $tag = printf `<img src="%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async">` $img.RelPermalink .PlainText (div $img.Width 2) (div $img.Height 2) -}}
+{{- else -}}
+  {{- $tag = printf `<img src="%s" alt="%s" loading="lazy" decoding="async">` (cond (ne $img "") $img.RelPermalink .Destination) .PlainText -}}
+{{- end -}}
+{{- if .IsBlock -}}
+<figure>
+  {{ $tag | safeHTML }}
+  {{- with .Title }}
+  <figcaption>{{ . | markdownify }}</figcaption>
+  {{- end }}
+</figure>
+{{- else -}}
+{{ $tag | safeHTML }}
+{{- end -}}

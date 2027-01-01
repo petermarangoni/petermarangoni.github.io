@@ -30,3 +30,7 @@ caches:
 markup:
   highlight:
     style: github-dark
+  goldmark:
+    parser:
+      # An image on a line of its own becomes a figure (with a caption), not an image inside a paragraph.
+      wrapStandAloneImageWithinParagraph: false

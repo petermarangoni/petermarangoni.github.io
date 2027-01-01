@@ -5,6 +5,19 @@
     <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>{{ if gt .ReadingTime 0 }}, {{ .ReadingTime }} min read{{ end }}</p>
     {{ .Content }}
   </article>
+  {{- if eq .Section "posts" }}
+  {{- /* The other posts, as a terminal listing, so readers can go straight on to the next one. */}}
+  {{- $others := where (where site.RegularPages "Section" "posts") "Permalink" "ne" .Permalink }}
+  <section class="more" aria-labelledby="more-title">
+    <h2 id="more-title" class="sr">More posts</h2>
+    {{ partial "prompt.html" (dict "cmd" "ls posts/") }}
+    {{- with $others }}
+    {{ partial "ls.html" (dict "pages" .) }}
+    {{- else }}
+    <p class="more-empty">This is the first post. More write-ups are on the way.</p>
+    {{- end }}
+  </section>
+  {{- end }}
 </main>
 <nav class="keys" aria-label="Navigation">
   <a class="key" href="{{ "/" | relURL }}"><kbd>cd ~</kbd>Home</a>

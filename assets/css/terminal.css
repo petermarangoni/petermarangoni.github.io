@@ -57,8 +57,8 @@ button:focus-visible {
 .screen {
   max-width: 88ch;
   /* Room for the bottom bar: its measured height (set by terminal.js, since it wraps on narrow
-     screens) plus a line of breathing space. */
-  padding: 28px 24px calc(var(--bar, 3em) + 1.5em);
+     screens) plus a line of breathing space, plus whatever an on-screen keyboard covers. */
+  padding: 28px 24px calc(var(--bar, 3em) + 1.5em + var(--kb, 0px));
   cursor: text;
 }
 
@@ -181,6 +181,8 @@ button:focus-visible {
   border-top: 1px solid var(--faint);
   font-size: 15px;
 }
+/* Hidden while typing on a touch screen (the keyboard is up); see terminal.js. */
+.typing .keys { display: none; }
 /* Key buttons: the command in a black chip, then what it does.
    Used in the bottom bar and for Home on post pages. */
 .key {
@@ -217,6 +219,9 @@ button:focus-visible {
   animation: splash-giveup 0s 6s forwards;
 }
 .intro .splash.on { animation: none; }
+/* The page arrives with the full name written out (for people without JavaScript); keep it hidden
+   until the animation has taken over, or it flashes up before "PM". */
+.intro .splash:not(.on) .splash-name { visibility: hidden; }
 .splash.fading { opacity: 0; }
 @keyframes splash-giveup { to { visibility: hidden; } }
 /* Pinned to the middle of the screen and shifted left by half the finished name's width,
@@ -328,10 +333,50 @@ button:focus-visible {
   color: var(--muted);
 }
 
-.post img { max-width: 100%; height: auto; border-radius: 6px; }
+/* Figures: screenshots and diagrams, with an optional grey caption underneath.
+   Screenshots keep the width the image template gives them (half their pixels), never wider
+   than the column; a hairline border keeps dark screenshots from melting into the dark page. */
+.post figure { margin: 1.8em 0 2em; }
+.post img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--faint);
+  border-radius: 6px;
+}
+.post figcaption {
+  margin-top: 0.7em;
+  color: var(--muted);
+  font-size: 0.85em;
+  line-height: 1.6;
+}
+
+/* Diagrams drawn as SVG (see the diagram shortcode): they take the page's font and colours. */
+.diagram svg { display: block; width: 100%; max-width: 460px; height: auto; margin: 0 auto; }
+.diagram figcaption { text-align: center; }
+.diagram text { font-family: inherit; fill: var(--ink); text-anchor: middle; }
+.diagram .d-name { font-size: 14px; }
+.diagram .d-sub { font-size: 12.5px; fill: var(--muted); }
+.diagram .d-label { font-size: 12px; fill: var(--muted); text-anchor: start; }
+.diagram .d-group { fill: none; stroke: var(--faint); stroke-width: 1.5; }
+.diagram .d-box { fill: var(--wash); stroke: var(--faint); }
+.diagram .d-key { fill: var(--ink); }
+.diagram .d-on-key { fill: var(--paper); }
+.diagram .d-line { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+.diagram .d-dash { stroke-dasharray: 5 4; }
+.diagram .d-head { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .post hr { border: 0; border-top: 1px solid var(--faint); margin: 2.4em 0; }
 .post table { border-collapse: collapse; margin: 0 0 1.2em; }
 .post th, .post td { border: 1px solid var(--faint); padding: 0.3em 1ch; text-align: left; }
+
+/* Under a post: the other posts, listed the way `ls posts/` lists them on the home page. */
+.more {
+  margin-top: 3.5em;
+  padding-top: 2em;
+  border-top: 1px solid var(--faint);
+}
+.more .ls { margin-top: 0.9em; }
+.more-empty { margin: 0.9em 0 0; color: var(--muted); }
 
 /* ---- Utilities -------------------------------------------------------- */
 
@@ -346,7 +391,7 @@ button:focus-visible {
 
 @media (max-width: 600px) {
   body { font-size: 14px; }
-  .screen { padding: 18px 16px calc(var(--bar, 5em) + 1.5em); }
+  .screen { padding: 18px 16px calc(var(--bar, 5em) + 1.5em + var(--kb, 0px)); }
   .reading { font-size: 15px; padding: 40px 18px 7em; }
   .keys { font-size: 14px; }
   .keys { padding-left: 16px; padding-right: 16px; gap: 0.4em 2ch; }

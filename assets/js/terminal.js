@@ -37,10 +37,31 @@
   }
 
   // Like a real terminal: when output runs past the bottom, the page follows it so the prompt stays in view.
+  // "In view" means the part of the screen you can actually see: on phones the keyboard covers the
+  // bottom of the page, so this measures the visible area rather than jumping to the very end.
   const scrollDown = () => {
-    const page = document.scrollingElement;
-    page.scrollTop = page.scrollHeight;
+    const vv = window.visualViewport;
+    const viewTop = vv ? vv.offsetTop : 0;
+    const viewHeight = vv ? vv.height : innerHeight;
+    // Whatever the keyboard covers becomes extra room at the end of the page (--kb), so the page
+    // can always scroll far enough to lift the prompt above the keyboard.
+    document.documentElement.style.setProperty("--kb", `${Math.max(0, innerHeight - viewHeight)}px`);
+    const barHeight = bar && getComputedStyle(bar).display !== "none" ? bar.offsetHeight : 0;
+    const bottom = live.getBoundingClientRect().bottom;
+    const limit = viewTop + viewHeight - barHeight - 20;
+    if (bottom > limit) scrollBy(0, bottom - limit);
   };
+
+  // On touch screens the keyboard is up while the prompt has focus: hide the bottom bar meanwhile,
+  // so the keyboard, the bar and the prompt don't fight over the little space that's left.
+  // When the keyboard finishes opening, bring the prompt back into view.
+  if (matchMedia("(pointer: coarse)").matches) {
+    input.addEventListener("focus", () => document.documentElement.classList.add("typing"));
+    input.addEventListener("blur", () => document.documentElement.classList.remove("typing"));
+    window.visualViewport?.addEventListener("resize", () => {
+      if (document.activeElement === input) scrollDown();
+    });
+  }
 
   const print = (cmd, output) => {
     const block = el("div", "block");
